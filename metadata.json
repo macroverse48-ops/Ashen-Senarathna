@@ -1,0 +1,6 @@
+{
+  "name": "Ashen Senarathna — Official Personal Website",
+  "description": "Official personal website of Ashen Senarathna. Discover music releases, official videos, photography gallery, and creative updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

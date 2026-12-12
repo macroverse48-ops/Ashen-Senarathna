@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf6ff">
+<title>Sri Lanka Police | Public Service Prototype</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --blue:#64b5f6;
+  --blue-dark:#1976d2;
+  --blue-light:#bbdefb;
+  --ice:#eaf6ff;
+  --white:#fff;
+  --navy:#17324d;
+  --muted:#647b91;
+  --shadow:0 12px 35px rgba(39,111,170,.12);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif;
+  color:var(--navy);
+  background:#f7fbff;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1180px,92%);margin:auto}
+.section{padding:90px 0;position:relative}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading span{
+  color:var(--blue-dark);font-size:.85rem;
+  font-weight:800;letter-spacing:2px;text-transform:uppercase
+}
+.section-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:12px 0}
+.section-heading p{color:var(--muted);max-width:650px;margin:auto;line-height:1.8}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;padding:13px 22px;border:0;border-radius:12px;
+  background:var(--blue-dark);color:white;font-weight:700;
+  transition:.3s;box-shadow:0 7px 18px #1976d233
+}
+.btn:hover{transform:translateY(-3px);background:#125ca8}
+.btn-outline{background:white;color:var(--blue-dark);border:1px solid var(--blue-light);box-shadow:none}
+.btn-outline:hover{background:var(--ice)}
+.prototype{
+  background:#fff5d9;color:#725313;text-align:center;
+  padding:9px 15px;font-size:.8rem;font-weight:700
+}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:1000;background:#ffffffed;
+  backdrop-filter:blur(18px);border-bottom:1px solid #dceeff;
+}
+.navbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;color:white;
+  background:linear-gradient(135deg,#64b5f6,#1976d2);
+  font-size:1.35rem;box-shadow:var(--shadow)
+}
+.brand-name strong{display:block;font-size:1rem}
+.brand-name small{color:var(--muted);font-size:.7rem}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:.88rem;font-weight:600;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue-dark)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-select{
+  border:1px solid var(--blue-light);border-radius:9px;
+  padding:9px;background:white;color:var(--navy)
+}
+.menu-btn{display:none;border:0;background:var(--ice);color:var(--navy);padding:10px;border-radius:9px}
+
+/* HERO */
+.hero{
+  min-height:680px;display:flex;align-items:center;position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 25%,#b9e1ff 0,transparent 40%),
+    radial-gradient(ellipse at 90% 20%,#d4edff 0,transparent 35%),
+    linear-gradient(135deg,#fafdff,#e4f3ff 55%,#fff);
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;
+  background:#ffffff70;filter:blur(2px);pointer-events:none
+}
+.hero::before{width:450px;height:450px;right:-100px;bottom:-200px}
+.hero::after{width:240px;height:240px;left:40%;top:-130px}
+.hero-inner{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:50px;position:relative;z-index:2;padding:75px 0
+}
+.eyebrow{
+  display:inline-flex;gap:9px;align-items:center;
+  padding:9px 15px;background:#fff;border:1px solid #d8ecff;
+  border-radius:30px;color:var(--blue-dark);font-size:.8rem;font-weight:700;
+  box-shadow:var(--shadow)
+}
+.hero h1{
+  font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.12;
+  margin:24px 0 18px;letter-spacing:-2px
+}
+.hero h1 em{font-style:normal;color:var(--blue-dark)}
+.hero p{color:#526d83;font-size:1.04rem;line-height:1.9;max-width:600px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-visual{position:relative;min-height:420px;display:grid;place-items:center}
+.visual-circle{
+  width:min(390px,85vw);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#d3ebff);
+  box-shadow:0 30px 80px #398bd52b,inset 0 0 40px white;
+  display:grid;place-items:center;position:relative
+}
+.visual-circle::before{
+  content:"";position:absolute;inset:22px;border:1px solid #83c4f3;
+  border-radius:50%;border-style:dashed;animation:spin 35s linear infinite
+}
+.visual-center{
+  width:190px;height:190px;border-radius:40px;
+  background:linear-gradient(135deg,#64b5f6,#1565c0);
+  display:grid;place-items:center;color:white;font-size:5rem;
+  transform:rotate(-8deg);box-shadow:0 25px 50px #1976d255
+}
+.float-card{
+  position:absolute;background:white;padding:15px 18px;border-radius:15px;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+  animation:float 5s ease-in-out infinite
+}
+.float-card i{color:var(--blue-dark);font-size:1.3rem}
+.float-card.one{top:50px;left:0}
+.float-card.two{right:-5px;bottom:55px;animation-delay:1s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-13px)}}
+
+/* BACKGROUND DECOR */
+.wave{
+  position:absolute;bottom:-2px;left:0;width:100%;height:90px;
+  background:linear-gradient(180deg,transparent,#f7fbff)
+}
+.particle{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:#64b5f6;opacity:.35;animation:particle 9s infinite ease-in-out
+}
+.p1{top:20%;left:8%}.p2{top:65%;left:47%;animation-delay:2s}
+.p3{top:25%;right:8%;animation-delay:4s}
+@keyframes particle{50%{transform:translate(20px,-35px);opacity:.8}}
+
+/* QUICK LINKS */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.quick-card{
+  background:white;border:1px solid #e1f0fc;padding:25px 20px;
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  transition:.3s;text-align:center
+}
+.quick-card:hover{transform:translateY(-8px);border-color:var(--blue)}
+.quick-card i{font-size:1.8rem;color:var(--blue-dark);margin-bottom:15px}
+.quick-card h3{font-size:1rem;margin-bottom:8px}
+.quick-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+
+/* SERVICES */
+.services{background:linear-gradient(180deg,#f7fbff,#eaf6ff,#f7fbff)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{
+  background:#fff;padding:28px;border:1px solid #e0effc;
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  transition:.3s;position:relative;overflow:hidden
+}
+.service-card::after{
+  content:"";position:absolute;width:130px;height:130px;border-radius:50%;
+  background:#eaf6ff;right:-60px;top:-60px;transition:.4s
+}
+.service-card:hover{transform:translateY(-7px)}
+.service-card:hover::after{transform:scale(1.5)}
+.service-icon{
+  width:58px;height:58px;border-radius:17px;display:grid;
+  place-items:center;background:#e8f4ff;color:#1976d2;
+  font-size:1.5rem;margin-bottom:20px;position:relative;z-index:1
+}
+.service-card h3{font-size:1.08rem;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:.88rem;line-height:1.8;min-height:65px}
+.service-card a{display:inline-block;margin-top:17px;color:var(--blue-dark);font-size:.86rem;font-weight:800}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-art{
+  min-height:390px;border-radius:28px;
+  background:
+    radial-gradient(circle at 30% 30%,#fff 0 8%,transparent 9%),
+    linear-gradient(140deg,#d9efff,#8cc9f5);
+  display:grid;place-items:center;position:relative;overflow:hidden
+}
+.about-art i{font-size:9rem;color:#1976d2;filter:drop-shadow(0 20px 20px #1976d244)}
+.about-art::after{
+  content:"";position:absolute;width:300px;height:300px;
+  border:1px solid #ffffffaa;border-radius:50%
+}
+.about-copy h2{font-size:2.3rem;margin:14px 0}
+.about-copy p{color:var(--muted);line-height:1.9;margin-bottom:18px}
+.check-list{list-style:none;display:grid;gap:13px;margin:20px 0}
+.check-list li{display:flex;gap:12px;align-items:center;font-weight:600}
+.check-list i{color:#168bce}
+
+/* NEWS */
+.news{background:#f0f8ff}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.news-card{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.news-image{
+  height:185px;background:linear-gradient(135deg,#c9e7ff,#eaf6ff);
+  display:grid;place-items:center;color:#1976d2;font-size:3.5rem
+}
+.news-content{padding:23px}
+.news-content small{color:var(--blue-dark);font-weight:700}
+.news-content h3{margin:12px 0;font-size:1.05rem;line-height:1.5}
+.news-content p{color:var(--muted);font-size:.85rem;line-height:1.7}
+.news-content a{display:inline-block;margin-top:15px;color:var(--blue-dark);font-weight:700;font-size:.85rem}
+
+/* VIDEO */
+.video-panel{
+  border-radius:25px;padding:45px;
+  background:linear-gradient(120deg,#d9efff,#f8fcff);
+  display:flex;align-items:center;justify-content:space-between;gap:25px
+}
+.video-panel h3{font-size:1.7rem;margin-bottom:12px}
+.video-panel p{color:var(--muted);line-height:1.8;max-width:600px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+.contact-info{
+  background:linear-gradient(145deg,#1976d2,#64b5f6);
+  color:white;border-radius:22px;padding:35px
+}
+.contact-info h3{font-size:1.5rem;margin-bottom:20px}
+.contact-item{display:flex;gap:15px;margin:24px 0;line-height:1.7}
+.contact-item i{font-size:1.2rem;margin-top:4px}
+.contact-form{
+  background:white;border-radius:22px;padding:35px;
+  box-shadow:var(--shadow);border:1px solid #e1f0fc
+}
+.contact-form h3{margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:8px}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px;border:1px solid #d8e9f8;
+  border-radius:10px;font:inherit;outline:none;background:#fbfdff
+}
+.field input:focus,.field textarea:focus{border-color:var(--blue-dark)}
+.field textarea{min-height:120px;resize:vertical}
+.notice{font-size:.78rem;color:#8b6b24;background:#fff6df;padding:12px;border-radius:9px;margin-bottom:16px;line-height:1.6}
+
+/* FOOTER */
+footer{background:#e5f3ff;padding:55px 0 20px;border-top:1px solid #d2eaff}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px}
+footer h3,footer h4{margin-bottom:17px}
+footer p,footer a{font-size:.86rem;color:#536e83;line-height:1.9}
+.footer-links{display:grid;gap:8px}
+.footer-links a:hover{color:var(--blue-dark)}
+.footer-bottom{
+  border-top:1px solid #cfe5f8;margin-top:35px;padding-top:20px;
+  display:flex;justify-content:space-between;gap:15px;
+  color:var(--muted);font-size:.8rem
+}
+
+/* REVEAL & ACCESSIBILITY */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.back-top{
+  position:fixed;right:22px;bottom:22px;width:48px;height:48px;
+  border:0;border-radius:50%;background:var(--blue-dark);color:white;
+  box-shadow:var(--shadow);display:none;z-index:99
+}
+.back-top.show{display:block}
+#toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#17324d;color:white;padding:13px 20px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:2000
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:950px){
+  .nav-links{
+    display:none;position:absolute;top:82px;left:0;width:100%;
+    background:white;padding:22px 5%;box-shadow:var(--shadow);
+    flex-direction:column;align-items:flex-start
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero p{margin:auto}
+  .hero-buttons{justify-content:center}
+  .hero-visual{min-height:350px}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .service-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .navbar{height:72px}
+  .brand-name strong{font-size:.85rem}
+  .brand-name small{font-size:.62rem}
+  .nav-links{top:72px}
+  .nav-actions .lang-select{max-width:88px;font-size:.75rem}
+  .hero{min-height:auto}
+  .hero-inner{padding:65px 0 85px}
+  .hero h1{letter-spacing:-1px}
+  .hero-visual{min-height:290px}
+  .visual-circle{width:270px}
+  .visual-center{width:130px;height:130px;font-size:3.5rem}
+  .float-card{font-size:.75rem;padding:10px}
+  .quick-grid,.service-grid,.news-grid,.footer-grid{grid-template-columns:1fr}
+  .section{padding:65px 0}
+  .video-panel{padding:27px;flex-direction:column;align-items:flex-start}
+  .form-row{grid-template-columns:1fr}
+  .contact-form,.contact-info{padding:25px}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="prototype">
+  DEMONSTRATION PROTOTYPE — Not an official Sri Lanka Police website.
+  / ආදර්ශ වෙබ් අඩවියකි
+</div>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="brand-name">
+        <strong data-i18n="brand">SRI LANKA POLICE</strong>
+        <small data-i18n="brandSub">Public Service Information Prototype</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active" data-i18n="navHome">Home</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#news" data-i18n="navNews">News</a>
+      <a href="#videos" data-i18n="navVideos">Videos</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <select class="lang-select" id="languageSelect" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="si">සිංහල</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <span class="particle p1"></span>
+  <span class="particle p2"></span>
+  <span class="particle p3"></span>
+
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow">
+        <i class="fa-solid fa-shield-heart"></i>
+        <span data-i18n="heroTag">PUBLIC SERVICE INFORMATION</span>
+      </div>
+      <h1>
+        <span data-i18n="heroLine1">Serving the People,</span><br>
+        <em data-i18n="heroLine2">Protecting the Community.</em>
+      </h1>
+      <p data-i18n="heroDesc">
+        Explore public service information, safety awareness and useful
+        resources through this trilingual website prototype.
+      </p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn">
+          <span data-i18n="explore">Explore Services</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" class="btn btn-outline">
+          <span data-i18n="officialSite">Official Website</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-circle">
+        <div class="visual-center"><i class="fa-solid fa-shield-halved"></i></div>
+      </div>
+      <div class="float-card one">
+        <i class="fa-solid fa-users"></i>
+        <div><strong data-i18n="community">Community</strong><br><small data-i18n="together">Working together</small></div>
+      </div>
+      <div class="float-card two">
+        <i class="fa-solid fa-heart"></i>
+        <div><strong data-i18n="safety">Public Safety</strong><br><small data-i18n="awareness">Awareness matters</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="wave"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span data-i18n="quickTag">QUICK ACCESS</span>
+      <h2 data-i18n="quickTitle">Important Information</h2>
+      <p data-i18n="quickDesc">Quick links to public information and verified external services.</p>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card reveal" href="https://www.police.lk/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-building-shield"></i>
+        <h3 data-i18n="officialInfo">Official Information</h3>
+        <p data-i18n="officialInfoDesc">Visit the official Sri Lanka Police website.</p>
+      </a>
+      <a class="quick-card reveal" href="https://telligp.police.lk/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-comments"></i>
+        <h3 data-i18n="tellIGP">Tell IGP</h3>
+        <p data-i18n="tellIGPDesc">Access the official public communication portal.</p>
+      </a>
+      <a class="quick-card reveal" href="https://eservices.police.lk/ClearanceCertificate/home.action" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <h3 data-i18n="clearance">Police Clearance</h3>
+        <p data-i18n="clearanceDesc">Visit the official clearance service.</p>
+      </a>
+      <a class="quick-card reveal" href="https://www.gov.lk/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-landmark"></i>
+        <h3 data-i18n="govPortal">Government Portal</h3>
+        <p data-i18n="govPortalDesc">Explore Sri Lankan government services.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span data-i18n="servicesTag">PUBLIC SERVICES</span>
+      <h2 data-i18n="servicesTitle">Explore Our Information Centre</h2>
+      <p data-i18n="servicesDesc">Explore helpful public safety information and service resources.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-road"></i></div>
+        <h3 data-i18n="traffic">Traffic & Road Safety</h3>
+        <p data-i18n="trafficDesc">Road safety awareness, responsible driving and traffic information.</p>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="learnMore">Learn More →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-laptop-shield"></i></div>
+        <h3 data-i18n="cyber">Cyber Safety</h3>
+        <p data-i18n="cyberDesc">Learn about online safety, privacy and responsible internet use.</p>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="learnMore">Learn More →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-child-reaching"></i></div>
+        <h3 data-i18n="child">Child Protection</h3>
+        <p data-i18n="childDesc">Find awareness information about children's safety and protection.</p>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="learnMore">Learn More →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-person-circle-check"></i></div>
+        <h3 data-i18n="women">Women Protection</h3>
+        <p data-i18n="womenDesc">Explore official information about protection and public support.</p>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="learnMore">Learn More →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-school"></i></div>
+        <h3 data-i18n="school">School Safety</h3>
+        <p data-i18n="schoolDesc">Educational safety awareness resources for students and families.</p>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="learnMore">Learn More →</a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3 data-i18n="stations">Police Stations</h3>
+        <p data-i18n="stationsDesc">Use official resources to find verified police station information.</p>
+        <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="learnMore">Learn More →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-art reveal">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow" data-i18n="aboutTag">ABOUT THIS PROJECT</span>
+      <h2 data-i18n="aboutTitle">Information. Awareness. Community.</h2>
+      <p data-i18n="aboutDesc">
+        This demonstration project presents public information in a simple,
+        accessible and multilingual interface. It is independently created
+        and is not operated by or affiliated with Sri Lanka Police.
+      </p>
+      <ul class="check-list">
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="aboutPoint1">Sinhala, English and Tamil interface</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="aboutPoint2">Mobile-friendly responsive layout</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="aboutPoint3">Links to verified public resources</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="aboutPoint4">Accessible and readable design</span></li>
+      </ul>
+      <a class="btn" href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="visitPolice">Visit Police Website</a>
+    </div>
+  </div>
+</section>
+
+<section class="section news" id="news">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span data-i18n="newsTag">LATEST UPDATES</span>
+      <h2 data-i18n="newsTitle">News & Public Notices</h2>
+      <p data-i18n="newsDesc">Visit official channels for verified announcements and updates.</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card reveal">
+        <div class="news-image"><i class="fa-solid fa-newspaper"></i></div>
+        <div class="news-content">
+          <small>OFFICIAL SOURCE</small>
+          <h3 data-i18n="news1">Police Media Releases</h3>
+          <p data-i18n="news1Desc">Read announcements published through official police channels.</p>
+          <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="readOfficial">Read Official Updates →</a>
+        </div>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-image"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="news-content">
+          <small>PUBLIC INFORMATION</small>
+          <h3 data-i18n="news2">Public Awareness</h3>
+          <p data-i18n="news2Desc">Explore verified public awareness information and notices.</p>
+          <a href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="readOfficial">Read Official Updates →</a>
+        </div>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-image"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="news-content">
+          <small>GOVERNMENT SERVICES</small>
+          <h3 data-i18n="news3">Official E-Services</h3>
+          <p data-i18n="news3Desc">Access official digital services through the verified portal.</p>
+          <a href="https://www.police.lk/?page_id=647" target="_blank" rel="noopener" data-i18n="readOfficial">Explore E-Services →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="container">
+    <div class="video-panel reveal">
+      <div>
+        <span class="eyebrow" data-i18n="videoTag">OFFICIAL MEDIA</span>
+        <h3 data-i18n="videoTitle">Police Videos & Awareness</h3>
+        <p data-i18n="videoDesc">
+          Explore videos and public awareness content through the official
+          Sri Lanka Police YouTube channel.
+        </p>
+      </div>
+      <a class="btn" href="https://www.youtube.com/@srilankapoliceofficial" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube"></i>
+        <span data-i18n="watchVideos">Watch Official Videos</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span data-i18n="contactTag">GET IN TOUCH</span>
+      <h2 data-i18n="contactTitle">Contact Information</h2>
+      <p data-i18n="contactDesc">For verified contact information, use the official Sri Lanka Police website.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3 data-i18n="officialContact">Official Contact Reference</h3>
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><strong data-i18n="headquarters">Police Headquarters</strong><br>Colombo 02, Sri Lanka</div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><strong data-i18n="telephone">Telephone</strong><br>+94 11 242 1111</div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-globe"></i>
+          <div><strong data-i18n="website">Website</strong><br>www.police.lk</div>
+        </div>
+        <a class="btn btn-outline" href="https://www.police.lk/" target="_blank" rel="noopener" data-i18n="officialContactLink">Verify Official Details</a>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <h3 data-i18n="demoForm">Demonstration Contact Form</h3>
+        <div class="notice" data-i18n="formNotice">
+          This is a visual demo only. It does not send messages to the police.
+          Do not enter personal, confidential or sensitive information.
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="name" data-i18n="nameLabel">Name</label>
+            <input id="name" type="text" required maxlength="60" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="emailLabel">Email</label>
+            <input id="email" type="email" required maxlength="100" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="subject" data-i18n="subjectLabel">Subject</label>
+          <input id="subject" type="text" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="message" data-i18n="messageLabel">Message</label>
+          <textarea id="message" required maxlength="500"></textarea>
+        </div>
+        <button class="btn" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="demoSubmit">Test Form</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="brand-name"><strong>SRI LANKA POLICE</strong><small>Website Prototype</small></div>
+        </div>
+        <p style="margin-top:18px" data-i18n="footerDesc">
+          An independent demonstration website concept for public information and awareness.
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerExplore">Explore</h4>
+        <div class="footer-links">
+          <a href="#home" data-i18n="navHome">Home</a>
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#news" data-i18n="navNews">News</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="footerResources">Resources</h4>
+        <div class="footer-links">
+          <a href="https://www.police.lk/" target="_blank" rel="noopener">Police.lk</a>
+          <a href="https://telligp.police.lk/" target="_blank" rel="noopener">Tell IGP</a>
+          <a href="https://www.gov.lk/" target="_blank" rel="noopener">Gov.lk</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="footerFollow">Official Media</h4>
+        <div class="footer-links">
+          <a href="https://www.youtube.com/@srilankapoliceofficial" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.police.lk/" target="_blank" rel="noopener">Official Website</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Website Prototype. All rights reserved.</span>
+      <span data-i18n="footerDisclaimer">Independent concept. Not an official government website.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const translations = {
+en:{
+brand:"SRI LANKA POLICE",brandSub:"Public Service Information Prototype",
+navHome:"Home",navAbout:"About",navServices:"Services",navNews:"News",navVideos:"Videos",navContact:"Contact",
+heroTag:"PUBLIC SERVICE INFORMATION",heroLine1:"Serving the People,",heroLine2:"Protecting the Community.",
+heroDesc:"Explore public service information, safety awareness and useful resources through this trilingual website prototype.",
+explore:"Explore Services",officialSite:"Official Website",community:"Community",together:"Working together",safety:"Public Safety",awareness:"Awareness matters",
+quickTag:"QUICK ACCESS",quickTitle:"Important Information",quickDesc:"Quick links to public information and verified external services.",
+officialInfo:"Official Information",officialInfoDesc:"Visit the official Sri Lanka Police website.",
+tellIGP:"Tell IGP",tellIGPDesc:"Access the official public communication portal.",
+clearance:"Police Clearance",clearanceDesc:"Visit the official clearance service.",
+govPortal:"Government Portal",govPortalDesc:"Explore Sri Lankan government services.",
+servicesTag:"PUBLIC SERVICES",servicesTitle:"Explore Our Information Centre",servicesDesc:"Explore helpful public safety information and service resources.",
+traffic:"Traffic & Road Safety",trafficDesc:"Road safety awareness, responsible driving and traffic information.",
+cyber:"Cyber Safety",cyberDesc:"Learn about online safety, privacy and responsible internet use.",
+child:"Child Protection",childDesc:"Find awareness information about children's safety and protection.",
+women:"Women Protection",womenDesc:"Explore official information about protection and public support.",
+school:"School Safety",schoolDesc:"Educational safety awareness resources for students and families.",
+stations:"Police Stations",stationsDesc:"Use official resources to find verified police station information.",
+learnMore:"Learn More →",aboutTag:"ABOUT THIS PROJECT",aboutTitle:"Information. Awareness. Community.",
+aboutDesc:"This demonstration project presents public information in a simple, accessible and multilingual interface. It is independently created and is not operated by or affiliated with Sri Lanka Police.",
+aboutPoint1:"Sinhala, English and Tamil interface",aboutPoint2:"Mobile-friendly responsive layout",aboutPoint3:"Links to verified public resources",aboutPoint4:"Accessible and readable design",visitPolice:"Visit Police Website",
+newsTag:"LATEST UPDATES",newsTitle:"News & Public Notices",newsDesc:"Visit official channels for verified announcements and updates.",
+news1:"Police Media Releases",news1Desc:"Read announcements published through official police channels.",
+news2:"Public Awareness",news2Desc:"Explore verified public awareness information and notices.",
+news3:"Official E-Services",news3Desc:"Access official digital services through the verified portal.",readOfficial:"Read Official Updates →",
+videoTag:"OFFICIAL MEDIA",videoTitle:"Police Videos & Awareness",videoDesc:"Explore videos and public awareness content through the official Sri Lanka Police YouTube channel.",watchVideos:"Watch Official Videos",
+contactTag:"GET IN TOUCH",contactTitle:"Contact Information",contactDesc:"For verified contact information, use the official Sri Lanka Police website.",
+officialContact:"Official Contact Reference",headquarters:"Police Headquarters",telephone:"Telephone",website:"Website",officialContactLink:"Verify Official Details",
+demoForm:"Demonstration Contact Form",formNotice:"This is a visual demo only. It does not send messages to the police. Do not enter personal, confidential or sensitive information.",
+nameLabel:"Name",emailLabel:"Email",subjectLabel:"Subject",messageLabel:"Message",demoSubmit:"Test Form",
+footerDesc:"An independent demonstration website concept for public information and awareness.",
+footerExplore:"Explore",footerResources:"Resources",footerFollow:"Official Media",footerDisclaimer:"Independent concept. Not an official government website.",
+formSuccess:"Demo form checked. No message was sent.",formError:"Please complete all required fields."
+},
+si:{
+brand:"ශ්‍රී ලංකා පොලිසිය",brandSub:"මහජන සේවා තොරතුරු ආදර්ශ වෙබ් අඩවිය",
+navHome:"මුල් පිටුව",navAbout:"අප ගැන",navServices:"සේවාවන්",navNews:"පුවත්",navVideos:"වීඩියෝ",navContact:"සම්බන්ධ වන්න",
+heroTag:"මහජන සේවා තොරතුරු",heroLine1:"ජනතාව වෙනුවෙන්,",heroLine2:"ප්‍රජාව සුරකිමින්.",
+heroDesc:"මහජන සේවා තොරතුරු, ආරක්ෂාව පිළිබඳ දැනුවත් කිරීම් සහ ප්‍රයෝජනවත් සම්පත් මෙම භාෂා තුනක ආදර්ශ වෙබ් අඩවියෙන් ගවේෂණය කරන්න.",
+explore:"සේවාවන් බලන්න",officialSite:"නිල වෙබ් අඩවිය",community:"ප්‍රජාව",together:"එක්ව කටයුතු කරමු",safety:"මහජන ආරක්ෂාව",awareness:"දැනුවත්භාවය වැදගත්",
+quickTag:"ඉක්මන් ප්‍රවේශය",quickTitle:"වැදගත් තොරතුරු",quickDesc:"මහජන තොරතුරු සහ තහවුරු කළ බාහිර සේවාවන් සඳහා සබැඳි.",
+officialInfo:"නිල තොරතුරු",officialInfoDesc:"ශ්‍රී ලංකා පොලිසියේ නිල වෙබ් අඩවියට පිවිසෙන්න.",
+tellIGP:"Tell IGP",tellIGPDesc:"නිල මහජන සන්නිවේදන ද්වාරයට පිවිසෙන්න.",
+clearance:"පොලිස් නිෂ්කාශන",clearanceDesc:"නිල නිෂ්කාශන සේවාවට පිවිසෙන්න.",
+govPortal:"රජයේ ද්වාරය",govPortalDesc:"ශ්‍රී ලංකාවේ රජයේ සේවාවන් ගවේෂණය කරන්න.",
+servicesTag:"මහජන සේවාවන්",servicesTitle:"තොරතුරු මධ්‍යස්ථානය",servicesDesc:"මහජන ආරක්ෂාව සහ සේවා පිළිබඳ ප්‍රයෝජනවත් තොරතුරු ගවේෂණය කරන්න.",
+traffic:"රථවාහන හා මාර්ග ආරක්ෂාව",trafficDesc:"මාර්ග ආරක්ෂාව, වගකීම් සහගත රිය පැදවීම සහ රථවාහන තොරතුරු.",
+cyber:"සයිබර් ආරක්ෂාව",cyberDesc:"අන්තර්ජාල ආරක්ෂාව, පෞද්ගලිකත්වය සහ වගකීම් සහගත භාවිතය ගැන දැනගන්න.",
+child:"ළමා ආරක්ෂාව",childDesc:"දරුවන්ගේ ආරක්ෂාව සහ රැකවරණය පිළිබඳ දැනුවත් තොරතුරු.",
+women:"කාන්තා ආරක්ෂාව",womenDesc:"ආරක්ෂාව සහ මහජන සහාය පිළිබඳ නිල තොරතුරු ගවේෂණය කරන්න.",
+school:"පාසල් ආරක්ෂාව",schoolDesc:"සිසුන් සහ පවුල් සඳහා අධ්‍යාපනික ආරක්ෂක දැනුවත් කිරීම්.",
+stations:"පොලිස් ස්ථාන",stationsDesc:"තහවුරු කළ පොලිස් ස්ථාන තොරතුරු සඳහා නිල සම්පත් භාවිත කරන්න.",
+learnMore:"වැඩි විස්තර →",aboutTag:"මෙම ව්‍යාපෘතිය ගැන",aboutTitle:"තොරතුරු. දැනුවත්භාවය. ප්‍රජාව.",
+aboutDesc:"මෙම ආදර්ශ ව්‍යාපෘතිය මහජන තොරතුරු සරල, ප්‍රවේශ විය හැකි සහ බහුභාෂා අතුරුමුහුණතකින් ඉදිරිපත් කරයි. මෙය ස්වාධීනව නිර්මාණය කර ඇති අතර ශ්‍රී ලංකා පොලිසිය විසින් පවත්වාගෙන යනු ලබන හෝ අනුබද්ධ ව්‍යාපෘතියක් නොවේ.",
+aboutPoint1:"සිංහල, ඉංග්‍රීසි සහ දෙමළ භාෂා",aboutPoint2:"ජංගම දුරකථන සඳහා ගැළපෙන සැලසුම",aboutPoint3:"තහවුරු කළ මහජන සම්පත් වෙත සබැඳි",aboutPoint4:"පහසුවෙන් කියවිය හැකි සැලසුම",visitPolice:"පොලිස් වෙබ් අඩවියට පිවිසෙන්න",
+newsTag:"නවතම යාවත්කාලීන",newsTitle:"පුවත් සහ මහජන නිවේදන",newsDesc:"තහවුරු කළ නිවේදන සහ යාවත්කාලීන සඳහා නිල මාධ්‍ය වෙත පිවිසෙන්න.",
+news1:"පොලිස් මාධ්‍ය නිවේදන",news1Desc:"නිල පොලිස් මාධ්‍ය මගින් පළ කරන නිවේදන කියවන්න.",
+news2:"මහජන දැනුවත් කිරීම්",news2Desc:"තහවුරු කළ මහජන දැනුවත් කිරීම් සහ නිවේදන බලන්න.",
+news3:"නිල ඊ-සේවාවන්",news3Desc:"තහවුරු කළ ද්වාරය හරහා නිල ඩිජිටල් සේවාවන්ට පිවිසෙන්න.",readOfficial:"නිල යාවත්කාලීන බලන්න →",
+videoTag:"නිල මාධ්‍ය",videoTitle:"පොලිස් වීඩියෝ සහ දැනුවත් කිරීම්",videoDesc:"ශ්‍රී ලංකා පොලිසියේ නිල YouTube නාලිකාව හරහා වීඩියෝ සහ මහජන දැනුවත් කිරීම් බලන්න.",watchVideos:"නිල වීඩියෝ බලන්න",
+contactTag:"අප අමතන්න",contactTitle:"සම්බන්ධතා තොරතුරු",contactDesc:"තහවුරු කළ සම්බන්ධතා තොරතුරු සඳහා ශ්‍රී ලංකා පොලිසියේ නිල වෙබ් අඩවිය භාවිත කරන්න.",
+officialContact:"නිල සම්බන්ධතා යොමුව",headquarters:"පොලිස් මූලස්ථානය",telephone:"දුරකථන",website:"වෙබ් අඩවිය",officialContactLink:"නිල තොරතුරු තහවුරු කරන්න",
+demoForm:"ආදර්ශ සම්බන්ධතා පෝරමය",formNotice:"මෙය පෙනුම සඳහා පමණක් ඇති ආදර්ශ පෝරමයකි. පොලිසියට පණිවිඩ යවන්නේ නැත. පුද්ගලික හෝ රහස්‍ය තොරතුරු ඇතුළත් නොකරන්න.",
+nameLabel:"නම",emailLabel:"විද්‍යුත් තැපෑල",subjectLabel:"මාතෘකාව",messageLabel:"පණිවිඩය",demoSubmit:"පෝරමය පරීක්ෂා කරන්න",
+footerDesc:"මහජන තොරතුරු සහ දැනුවත් කිරීම සඳහා ස්වාධීන ආදර්ශ වෙබ් අඩවි සංකල්පයකි.",
+footerExplore:"ගවේෂණය",footerResources:"සම්පත්",footerFollow:"නිල මාධ්‍ය",footerDisclaimer:"ස්වාධීන ආදර්ශයකි. නිල රජයේ වෙබ් අඩවියක් නොවේ.",
+formSuccess:"ආදර්ශ පෝරමය පරීක්ෂා කළා. පණිවිඩයක් යවා නැත.",formError:"කරුණාකර අවශ්‍ය සියලු තොරතුරු පුරවන්න."
+},
+ta:{
+brand:"இலங்கை பொலிஸ்",brandSub:"பொது சேவை தகவல் மாதிரி இணையதளம்",
+navHome:"முகப்பு",navAbout:"எங்களைப் பற்றி",navServices:"சேவைகள்",navNews:"செய்திகள்",navVideos:"காணொளிகள்",navContact:"தொடர்பு",
+heroTag:"பொது சேவை தகவல்",heroLine1:"மக்களுக்காக சேவை,",heroLine2:"சமூகத்தைப் பாதுகாப்போம்.",
+heroDesc:"இந்த மும்மொழி மாதிரி இணையதளத்தின் மூலம் பொது சேவை தகவல்கள், பாதுகாப்பு விழிப்புணர்வு மற்றும் பயனுள்ள வளங்களை ஆராயுங்கள்.",
+explore:"சேவைகளைப் பாருங்கள்",officialSite:"அதிகாரப்பூர்வ இணையதளம்",community:"சமூகம்",together:"ஒன்றிணைந்து செயல்படுவோம்",safety:"பொது பாதுகாப்பு",awareness:"விழிப்புணர்வு முக்கியம்",
+quickTag:"விரைவு அணுகல்",quickTitle:"முக்கிய தகவல்கள்",quickDesc:"பொது தகவல்கள் மற்றும் சரிபார்க்கப்பட்ட வெளிப்புற சேவைகளுக்கான இணைப்புகள்.",
+officialInfo:"அதிகாரப்பூர்வ தகவல்",officialInfoDesc:"இலங்கை பொலிஸின் அதிகாரப்பூர்வ இணையதளத்தைப் பார்வையிடுங்கள்.",
+tellIGP:"Tell IGP",tellIGPDesc:"அதிகாரப்பூர்வ பொது தொடர்பு தளத்தை அணுகுங்கள்.",
+clearance:"பொலிஸ் அனுமதிச் சான்றிதழ்",clearanceDesc:"அதிகாரப்பூர்வ சான்றிதழ் சேவையை அணுகுங்கள்.",
+govPortal:"அரசாங்க இணையதளம்",govPortalDesc:"இலங்கை அரசாங்க சேவைகளை ஆராயுங்கள்.",
+servicesTag:"பொது சேவைகள்",servicesTitle:"தகவல் மையத்தை ஆராயுங்கள்",servicesDesc:"பொது பாதுகாப்பு தகவல்கள் மற்றும் சேவை வளங்களை ஆராயுங்கள்.",
+traffic:"போக்குவரத்து மற்றும் வீதி பாதுகாப்பு",trafficDesc:"வீதி பாதுகாப்பு விழிப்புணர்வு மற்றும் பொறுப்பான வாகன ஓட்டுதல்.",
+cyber:"இணைய பாதுகாப்பு",cyberDesc:"இணைய பாதுகாப்பு, தனியுரிமை மற்றும் பொறுப்பான பயன்பாடு பற்றி அறியுங்கள்.",
+child:"குழந்தைகள் பாதுகாப்பு",childDesc:"குழந்தைகளின் பாதுகாப்பு பற்றிய விழிப்புணர்வு தகவல்களைப் பெறுங்கள்.",
+women:"பெண்கள் பாதுகாப்பு",womenDesc:"பாதுகாப்பு மற்றும் பொது ஆதரவு பற்றிய அதிகாரப்பூர்வ தகவல்களை ஆராயுங்கள்.",
+school:"பாடசாலை பாதுகாப்பு",schoolDesc:"மாணவர்கள் மற்றும் குடும்பங்களுக்கான பாதுகாப்பு விழிப்புணர்வு வளங்கள்.",
+stations:"பொலிஸ் நிலையங்கள்",stationsDesc:"சரிபார்க்கப்பட்ட பொலிஸ் நிலைய தகவல்களுக்கு அதிகாரப்பூர்வ வளங்களைப் பயன்படுத்துங்கள்.",
+learnMore:"மேலும் அறிக →",aboutTag:"இந்தத் திட்டம் பற்றி",aboutTitle:"தகவல். விழிப்புணர்வு. சமூகம்.",
+aboutDesc:"இந்த மாதிரி திட்டம் பொது தகவல்களை எளிமையான, அணுகக்கூடிய மற்றும் பன்மொழி இடைமுகத்தில் வழங்குகிறது. இது சுயாதீனமாக உருவாக்கப்பட்டது; இலங்கை பொலிஸால் இயக்கப்படுவதோ அதனுடன் இணைக்கப்பட்டதோ அல்ல.",
+aboutPoint1:"சிங்களம், ஆங்கிலம் மற்றும் தமிழ் இடைமுகம்",aboutPoint2:"கைபேசிக்கு ஏற்ற வடிவமைப்பு",aboutPoint3:"சரிபார்க்கப்பட்ட பொது வளங்களுக்கான இணைப்புகள்",aboutPoint4:"அணுகக்கூடிய வாசிப்பு வடிவமைப்பு",visitPolice:"பொலிஸ் இணையதளத்தைப் பார்வையிடுங்கள்",
+newsTag:"சமீபத்திய புதுப்பிப்புகள்",newsTitle:"செய்திகள் மற்றும் பொது அறிவிப்புகள்",newsDesc:"சரிபார்க்கப்பட்ட அறிவிப்புகளுக்கு அதிகாரப்பூர்வ தளங்களைப் பார்வையிடுங்கள்.",
+news1:"பொலிஸ் ஊடக அறிவிப்புகள்",news1Desc:"அதிகாரப்பூர்வ பொலிஸ் ஊடக அறிவிப்புகளைப் படியுங்கள்.",
+news2:"பொது விழிப்புணர்வு",news2Desc:"சரிபார்க்கப்பட்ட பொது விழிப்புணர்வு தகவல்களை ஆராயுங்கள்.",
+news3:"அதிகாரப்பூர்வ மின்னணு சேவைகள்",news3Desc:"சரிபார்க்கப்பட்ட தளத்தின் மூலம் டிஜிட்டல் சேவைகளை அணுகுங்கள்.",readOfficial:"அதிகாரப்பூர்வ புதுப்பிப்புகள் →",
+videoTag:"அதிகாரப்பூர்வ ஊடகம்",videoTitle:"பொலிஸ் காணொளிகள் மற்றும் விழிப்புணர்வு",videoDesc:"இலங்கை பொலிஸின் அதிகாரப்பூர்வ YouTube சேனல் மூலம் காணொளிகளைப் பாருங்கள்.",watchVideos:"அதிகாரப்பூர்வ காணொளிகள்",
+contactTag:"தொடர்புகொள்ளுங்கள்",contactTitle:"தொடர்பு தகவல்",contactDesc:"சரிபார்க்கப்பட்ட தொடர்பு தகவல்களுக்கு அதிகாரப்பூர்வ இணையதளத்தைப் பயன்படுத்துங்கள்.",
+officialContact:"அதிகாரப்பூர்வ தொடர்பு குறிப்பு",headquarters:"பொலிஸ் தலைமையகம்",telephone:"தொலைபேசி",website:"இணையதளம்",officialContactLink:"அதிகாரப்பூர்வ விவரங்களைச் சரிபார்க்கவும்",
+demoForm:"மாதிரி தொடர்பு படிவம்",formNotice:"இது காட்சி மாதிரி மட்டுமே. பொலிஸுக்கு செய்தி அனுப்பாது. தனிப்பட்ட அல்லது ரகசிய தகவல்களை உள்ளிட வேண்டாம்.",
+nameLabel:"பெயர்",emailLabel:"மின்னஞ்சல்",subjectLabel:"தலைப்பு",messageLabel:"செய்தி",demoSubmit:"படிவத்தைச் சோதிக்கவும்",
+footerDesc:"பொது தகவல் மற்றும் விழிப்புணர்வுக்கான சுயாதீன மாதிரி இணையதளக் கருத்து.",
+footerExplore:"ஆராயுங்கள்",footerResources:"வளங்கள்",footerFollow:"அதிகாரப்பூர்வ ஊடகம்",footerDisclaimer:"சுயாதீன மாதிரி. அதிகாரப்பூர்வ அரசாங்க இணையதளம் அல்ல.",
+formSuccess:"மாதிரி படிவம் சரிபார்க்கப்பட்டது. செய்தி அனுப்பப்படவில்லை.",formError:"தேவையான அனைத்து புலங்களையும் நிரப்புங்கள்."
+}
+};
+
+const languageSelect=document.getElementById("languageSelect");
+function setLanguage(lang){
+  const dict=translations[lang]||translations.en;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.dataset.i18n;
+    if(dict[key]) el.textContent=dict[key];
+  });
+  languageSelect.value=lang;
+}
+languageSelect.addEventListener("change",e=>setLanguage(e.target.value));
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+  menuBtn.innerHTML=navLinks.classList.contains("open")
+    ?'<i class="fa-solid fa-xmark"></i>'
+    :'<i class="fa-solid fa-bars"></i>';
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>';
+  });
+});
+
+// Scroll reveal
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+// Back to top
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{
+  backTop.classList.toggle("show",window.scrollY>500);
+});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+// Demo form: validates locally only; does not submit data
+const form=document.getElementById("contactForm");
+const toast=document.getElementById("toast");
+let toastTimer;
+function showToast(message){
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
+}
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const lang=languageSelect.value;
+  if(!form.reportValidity()){
+    showToast(translations[lang].formError);
+    return;
+  }
+  showToast(translations[lang].formSuccess);
+  form.reset();
+});
+
+// Footer year
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// Active navigation link
+const sections=document.querySelectorAll("main section[id]");
+const navItems=document.querySelectorAll(".nav-links a");
+window.addEventListener("scroll",()=>{
+  let current="";
+  sections.forEach(section=>{
+    if(window.scrollY>=section.offsetTop-150) current=section.id;
+  });
+  navItems.forEach(a=>{
+    a.classList.toggle("active",a.getAttribute("href")==="#"+current);
+  });
+});
+</script>
+</body>
+</html>
